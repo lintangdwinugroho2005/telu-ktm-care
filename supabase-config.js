@@ -11,6 +11,6 @@
  */
 
 window.SUPABASE_CONFIG = {
-  url: 'https://chitejapcflkegtvinsx.supabase.co/rest/v1/',
-  anonKey: 'sb_publishable_N8KQgLrj6_zm01g4Xx7AXA_WM5Zqs4J'
+  url: '',
+  anonKey: ''
 };
