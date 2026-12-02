@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tel-U KTM Care — Pencarian & Pelaporan Kehilangan KTM Universitas Telkom</title>
+  <meta name="description" content="Portal resmi pencarian dan pelaporan kehilangan serta penemuan Kartu Tanda Mahasiswa (KTM) di lingkungan Universitas Telkom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand" aria-label="Tel-U KTM Care Beranda">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="#B91C1C" />
+            <rect x="7" y="11" width="26" height="18" rx="3" stroke="white" stroke-width="2.2" />
+            <circle cx="14" cy="19" r="3" fill="white" />
+            <path d="M10.5 25.5C11.2 23.8 12.5 23 14 23C15.5 23 16.8 23.8 17.5 25.5" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M21 17H29" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <path d="M21 21.5H27" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <circle cx="31" cy="11" r="5" fill="#FBBF24" stroke="#B91C1C" stroke-width="1.8" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Tel-U KTM Care</span>
+          <span class="brand-subtitle">Universitas Telkom • Lost &amp; Found</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="btnMobileMenu"
+        aria-expanded="false"
+        aria-controls="navbarMenu"
+        aria-label="Buka menu navigasi"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="navbar-menu" id="navbarMenu">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#beranda" class="nav-link active">Pencarian</a>
+          <a href="#panduan" class="nav-link">Panduan &amp; Pos</a>
+          <a href="#statistik" class="nav-link">Statistik</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline-light btn-sm" id="btnOpenFoundModal">
+            <span aria-hidden="true">+</span> Lapor Temuan
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenLostModal">
+            <span aria-hidden="true">!</span> Lapor Kehilangan
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Portal Komunitas &amp; Layanan Kampus Telkom University
+          </div>
+          <h1>Temukan &amp; Laporkan Kehilangan KTM dengan Cepat</h1>
+          <p class="hero-desc">
+            Kehilangan Kartu Tanda Mahasiswa (KTM) di area kampus Bojongsoang, TULT, Open Library, atau Asrama? Cari laporan penemuan secara real-time atau buat laporan kehilangan agar segera ditemukan.
+          </p>
+
+          <!-- Quick Search Box in Hero -->
+          <div class="hero-search-card">
+            <form id="heroSearchForm" class="hero-search-form" role="search">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Cari NIM, Nama Mahasiswa, atau Lokasi..."
+                  autocomplete="off"
+                  aria-label="Cari laporan KTM berdasarkan NIM, nama, atau lokasi"
+                />
+                <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Hapus pencarian">✕</button>
+              </div>
+              <button type="submit" class="btn btn-primary">Cari KTM</button>
+            </form>
+            <div class="quick-actions-row">
+              <span class="quick-label">Aksi Cepat:</span>
+              <button type="button" class="chip-action" id="quickReportLost">Saya Kehilangan KTM</button>
+              <button type="button" class="chip-action" id="quickReportFound">Saya Menemukan KTM</button>
+              <button type="button" class="chip-action" id="quickFilterFound">Lihat KTM Ditemukan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Summary / Live Stats -->
+        <aside class="hero-stats-panel" id="statistik" aria-label="Ringkasan statistik laporan KTM">
+          <div class="stats-header">
+            <h2>Ringkasan Laporan Kampus</h2>
+            <span class="stats-tag">Live Local Data</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box stat-total">
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-label">Total Laporan</span>
+            </div>
+            <div class="stat-box stat-lost">
+              <span class="stat-value" id="statLost">0</span>
+              <span class="stat-label">Masih Hilang</span>
+            </div>
+            <div class="stat-box stat-found">
+              <span class="stat-value" id="statFound">0</span>
+              <span class="stat-label">Ditemukan / Siap Ambil</span>
+            </div>
+            <div class="stat-box stat-returned">
+              <span class="stat-value" id="statReturned">0</span>
+              <span class="stat-label">Sudah Dikembalikan</span>
+            </div>
+          </div>
+          <div class="stats-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <p>Sistem otomatis mencocokkan laporan kehilangan dan penemuan berdasarkan NIM &amp; nama mahasiswa.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Smart Match Alert Banner (Hidden unless matches exist) -->
+    <section class="container match-banner hidden" id="matchBanner" aria-live="polite">
+      <div class="match-banner-inner">
+        <div class="match-banner-icon" aria-hidden="true">⚡</div>
+        <div class="match-banner-text">
+          <strong>Terdeteksi Kemungkinan Kecocokan!</strong>
+          <p id="matchBannerDesc"></p>
+        </div>
+        <button type="button" class="btn btn-sm btn-warning" id="btnViewMatches">Lihat Kecocokan</button>
+      </div>
+    </section>
+
+    <!-- Directory / Search Results Section -->
+    <section class="container directory-section">
+      <div class="section-header-row">
+        <div>
+          <h2>Daftar Laporan KTM Universitas Telkom</h2>
+          <p class="section-subtitle" id="resultCountText">Menampilkan semua laporan terbaru</p>
+        </div>
+        <div class="toolbar-utilities">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson" title="Unduh seluruh data laporan dalam format JSON">Ekspor Data</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetDemo" title="Kembalikan data contoh awal">Reset Demo</button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-bar">
+        <div class="status-tabs" role="tablist" aria-label="Filter status KTM">
+          <button type="button" class="tab-btn active" data-status="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="tab-btn" data-status="lost" role="tab" aria-selected="false">Hilang</button>
+          <button type="button" class="tab-btn" data-status="found" role="tab" aria-selected="false">Ditemukan</button>
+          <button type="button" class="tab-btn" data-status="returned" role="tab" aria-selected="false">Dikembalikan</button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="facultyFilter" aria-label="Filter berdasarkan fakultas">
+            <option value="all">Semua Fakultas</option>
+          </select>
+
+          <select id="locationFilter" aria-label="Filter berdasarkan lokasi kampus">
+            <option value="all">Semua Lokasi Kampus</option>
+          </select>
+
+          <select id="sortFilter" aria-label="Urutkan laporan">
+            <option value="newest">Terbaru</option>
+            <option value="oldest">Terlama</option>
+            <option value="name">Nama (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="reports-grid" id="reportsGrid" aria-live="polite"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">🪪</div>
+        <h3>Tidak ada laporan KTM yang cocok</h3>
+        <p>Coba ubah kata kunci pencarian, hapus filter fakultas, atau buat laporan baru jika KTM Anda belum terdaftar.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-outline" id="btnClearAllFilters">Reset Filter</button>
+          <button type="button" class="btn btn-primary" id="btnEmptyReportLost">Buat Laporan Kehilangan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide & Campus Drop-off Locations -->
+    <section class="guide-section" id="panduan">
+      <div class="container">
+        <div class="section-header-center">
+          <h2>Panduan &amp; Titik Penitipan KTM Kampus</h2>
+          <p>Langkah resmi apabila KTM Anda hilang atau Anda menemukan KTM sivitas Universitas Telkom.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div class="guide-step">01</div>
+            <h3>Jika Anda Kehilangan KTM</h3>
+            <ul>
+              <li>Cari terlebih dahulu di portal <strong>Tel-U KTM Care</strong> menggunakan NIM atau nama lengkap Anda.</li>
+              <li>Buat laporan dengan status <strong>Kehilangan</strong> agar penemu dan petugas keamanan dapat menghubungi Anda.</li>
+              <li>Cek pos penitipan terdekat dari lokasi terakhir Anda beraktivitas (TULT, Open Library, atau Pos Satpam).</li>
+              <li>Jika tidak ditemukan dalam 3–7 hari, urus surat keterangan hilang dan ajukan cetak ulang KTM melalui <strong>Student Service Center (SSC) / Direktorat Kemahasiswaan</strong> di Gedung Bangkit.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-step">02</div>
+            <h3>Jika Anda Menemukan KTM</h3>
+            <ul>
+              <li>Klik tombol <strong>Lapor Temuan</strong>, masukkan Nama dan NIM yang tertera pada kartu serta lokasi penemuan.</li>
+              <li>Untuk keamanan pemilik, Anda dapat menitipkan kartu fisik ke <strong>Pos Security</strong> terdekat atau <strong>Front Desk Gedung</strong> dan mencantumkan lokasi penitipan pada laporan.</li>
+              <li>Sebelum menyerahkan langsung kepada pengklaim, pastikan kecocokan NIM dan identitas asli pemilik.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-step">03</div>
+            <h3>Titik Penitipan Resmi (Drop Points)</h3>
+            <ul class="drop-points-list">
+              <li><strong>Gedung Bangkit (Rektorat)</strong> — Student Service Center (SSC) Lt. 1</li>
+              <li><strong>TULT (Landmark Tower)</strong> — Meja Resepsionis / Security Lobby Lt. 1</li>
+              <li><strong>Gedung Manterawu</strong> — Layanan Sirkulasi Open Library</li>
+              <li><strong>Gedung Tokong Nanas (GKU)</strong> — Pos Jaga Gedung Kuliah Umum</li>
+              <li><strong>Gerbang Utama &amp; Asrama</strong> — Pos Komando Security Tel-U</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Tel-U KTM Care</strong>
+        <p>Sistem Informasi Pencarian &amp; Pelaporan Kehilangan Kartu Tanda Mahasiswa Universitas Telkom.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Data tersimpan secara lokal di browser Anda (LocalStorage)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Form Laporan Kehilangan / Penemuan -->
+  <div class="modal-backdrop hidden" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="reportModalTitle">Buat Laporan KTM</h2>
+          <p id="reportModalSubtitle">Lengkapi data dengan akurat untuk mempermudah verifikasi dan pengembalian.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="reportModal" aria-label="Tutup modal">✕</button>
+      </div>
+
+      <form id="reportForm" class="modal-body">
+        <!-- Tipe Laporan Switch -->
+        <div class="report-type-switch" role="radiogroup" aria-label="Jenis laporan">
+          <label class="type-option">
+            <input type="radio" name="reportType" value="lost" checked />
+            <span class="type-box">
+              <strong>Kehilangan KTM</strong>
+              <small>Saya pemilik KTM yang hilang</small>
+            </span>
+          </label>
+          <label class="type-option">
+            <input type="radio" name="reportType" value="found" />
+            <span class="type-box">
+              <strong>Penemuan KTM</strong>
+              <small>Saya menemukan KTM milik orang lain</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputStudentName">Nama Lengkap Mahasiswa (di KTM) <span class="req">*</span></label>
+            <input type="text" id="inputStudentName" required placeholder="Contoh: Muhammad Rizky Pratama" />
+          </div>
+
+          <div class="form-group">
+            <label for="inputNim">NIM (Nomor Induk Mahasiswa) <span class="req">*</span></label>
+            <input type="text" id="inputNim" required inputmode="numeric" pattern="[0-9]{8,14}" placeholder="Contoh: 1301223045" />
+            <small class="field-hint">Masukkan 10–12 digit angka NIM Universitas Telkom.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="inputFaculty">Fakultas <span class="req">*</span></label>
+            <select id="inputFaculty" required>
+              <option value="">-- Pilih Fakultas --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inputProdi">Program Studi <span class="req">*</span></label>
+            <select id="inputProdi" required>
+              <option value="">-- Pilih Fakultas Terlebih Dahulu --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inputLocation" id="labelLocation">Lokasi Terakhir Terlihat <span class="req">*</span></label>
+            <select id="inputLocation" required>
+              <option value="">-- Pilih Lokasi di Tel-U --</option>
+            </select>
+          </div>
+
+          <div class="form-group hidden" id="customLocationGroup">
+            <label for="inputCustomLocation">Detail Nama Lokasi Lainnya <span class="req">*</span></label>
+            <input type="text" id="inputCustomLocation" placeholder="Contoh: Depan Koperasi Mahasiswa / Jalan Telekomunikasi" />
+          </div>
+
+          <div class="form-group">
+            <label for="inputDate" id="labelDate">Tanggal Kejadian <span class="req">*</span></label>
+            <input type="date" id="inputDate" required />
+          </div>
+
+          <div class="form-group" id="dropoffGroup">
+            <label for="inputDropoff">Status / Titik Penitipan Kartu</label>
+            <input type="text" id="inputDropoff" placeholder="Contoh: Dibawa penemu / Dititipkan di Security TULT Lt. 1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputNotes">Kronologi / Ciri Tambahan KTM</label>
+          <textarea id="inputNotes" rows="3" placeholder="Contoh: Terjatuh sekitar pukul 13.30 WIB di dekat eskalator lantai 3 TULT. Kartu menggunakan card holder hitam bertali merah Tel-U."></textarea>
+        </div>
+
+        <hr class="form-divider" />
+        <h3 class="form-section-title">Informasi Pelapor &amp; Kontak</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputReporterName">Nama Pelapor <span class="req">*</span></label>
+            <input type="text" id="inputReporterName" required placeholder="Nama Anda (atau sama dengan pemilik)" />
+          </div>
+
+          <div class="form-group">
+            <label for="inputContact">Nomor WhatsApp / Email Tel-U <span class="req">*</span></label>
+            <input type="text" id="inputContact" required placeholder="Contoh: 081234567890 atau nama@student.telkomuniversity.ac.id" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="reportModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="submitReportBtn">Kirim Laporan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Detail Laporan & Verifikasi Klaim -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="detail-badges" id="detailBadges"></div>
+          <h2 id="detailModalTitle">Detail Laporan KTM</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="Tutup detail">✕</button>
+      </div>
+
+      <div class="modal-body" id="detailModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Aksi Klaim / Tandai Ditemukan / Dikembalikan -->
+  <div class="modal-backdrop hidden" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="actionModalTitle">Konfirmasi Pembaruan Status</h2>
+          <p id="actionModalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="actionModal" aria-label="Tutup dialog">✕</button>
+      </div>
+      <form id="actionForm" class="modal-body">
+        <input type="hidden" id="actionReportId" />
+        <input type="hidden" id="actionType" />
+
+        <div class="form-group">
+          <label for="actionActorName" id="actionActorLabel">Nama Lengkap Anda <span class="req">*</span></label>
+          <input type="text" id="actionActorName" required placeholder="Masukkan nama lengkap" />
+        </div>
+
+        <div class="form-group" id="actionContactGroup">
+          <label for="actionContact" id="actionContactLabel">Kontak (WhatsApp / Email) <span class="req">*</span></label>
+          <input type="text" id="actionContact" required placeholder="Contoh: 0812xxxxxxxx" />
+        </div>
+
+        <div class="form-group" id="actionVerifyGroup">
+          <label for="actionVerifyNim">Verifikasi 4 Digit Terakhir NIM Pemilik <span class="req">*</span></label>
+          <input type="text" id="actionVerifyNim" maxlength="4" inputmode="numeric" placeholder="Contoh: 3045" />
+          <small class="field-hint">Diperlukan untuk memastikan KTM diserahkan kepada pemilik yang sah.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="actionLocationNote" id="actionNoteLabel">Lokasi Penitipan / Keterangan</label>
+          <textarea id="actionLocationNote" rows="2" placeholder="Contoh: Sudah diserahkan di Pos Security Gerbang Utama"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="actionModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="actionSubmitBtn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
